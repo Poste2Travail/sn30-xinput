@@ -1,0 +1,19 @@
+[package]
+name = "sn30-xinput"
+version = "1.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pont 8BitDo SN30 Pro (xCloud) vers manette Xbox 360 virtuelle (XInput)"
+repository = "https://github.com/Poste2Travail/sn30-xinput"
+publish = false
+
+[dependencies]
+vigem-client = { version = "0.1.4", features = ["unstable_xtarget_notification"] }
+windows-sys = { version = "0.59", features = ["Win32_Foundation","Win32_UI_WindowsAndMessaging","Win32_UI_Shell","Win32_System_LibraryLoader","Win32_System_Threading","Win32_System_Registry","Win32_Devices_DeviceAndDriverInstallation","Win32_Media","Win32_Graphics_Gdi","Win32_Security","Win32_System_Console","Win32_Devices_HumanInterfaceDevice","Win32_Storage_FileSystem","Win32_System_IO"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+strip = true
+codegen-units = 1
