@@ -1,0 +1,62 @@
+SN30 XInput
+===========
+
+Fait apparaître la manette 8BitDo SN30 Pro pour Xbox Cloud Gaming (mode Android,
+Bluetooth) comme une manette Xbox 360 (XInput) sous Windows.
+
+Fonctionnement
+--------------
+SN30 XInput lit la vraie manette et recopie son état, plus de 200 fois
+par seconde, sur une manette Xbox 360 virtuelle créée par le pilote ViGEmBus.
+La SN30 Pro for Android / xCloud (VID 2DC8, PID 2101) est lue directement en
+HID (SDL ne la connaît pas) ; les autres manettes passent par SDL2.
+Les vibrations sont renvoyées à la vraie manette (sauf en lecture HID directe).
+Le programme tourne dans la zone de notification (icône manette verte).
+
+Utilisation
+-----------
+1. Appaire la manette en Bluetooth (Paramètres > Bluetooth > Ajouter un appareil).
+2. Lance SN30 XInput (il démarre avec Windows si tu as coché l'option).
+3. Dès que la manette est allumée, une notification confirme la connexion.
+
+Éviter les doubles entrées (recommandé)
+---------------------------------------
+Sans précaution, certains jeux voient deux manettes : la vraie et la virtuelle.
+Clic droit sur l'icône > « Masquer la manette d'origine aux jeux (HidHide)… »
+(manette allumée, confirmation administrateur demandée). SN30 XInput reste
+autorisé à la voir. Pour annuler : « Ne plus masquer la manette d'origine… ».
+Si la commande échoue juste après l'installation, redémarre le PC une fois.
+
+Attention : quand la manette est masquée, elle n'est visible des jeux QUE si
+SN30 XInput est lancé.
+
+Menu de l'icône
+---------------
+- Masquer / ne plus masquer la manette d'origine (HidHide)
+- Inverser A/B et X/Y (si tu préfères la disposition Nintendo)
+- Démarrer avec Windows
+- Ouvrir le journal (%LOCALAPPDATA%\SN30XInput\sn30-xinput.log)
+
+Dépannage
+---------
+- Raccourci « SN30 XInput (diagnostic) » : ouvre une console qui affiche en direct
+  les rapports bruts de la manette et ce qui est envoyé à la manette virtuelle.
+- Manette « détectée mais non reconnue » : le journal donne son GUID. Ajoute une
+  ligne au format SDL gamecontrollerdb dans %LOCALAPPDATA%\SN30XInput\mappings.txt
+  (par ex. générée avec « SDL2 Gamepad Tool »), puis relance le programme.
+- Vérifier la sortie XInput : https://hardwaretester.com/gamepad doit afficher
+  « Xbox 360 Controller ».
+
+Désinstallation
+---------------
+Paramètres > Applications > SN30 XInput. ViGEmBus et HidHide sont laissés en
+place (d'autres logiciels peuvent les utiliser) : désinstalle-les à part si besoin.
+
+Composants tiers
+----------------
+- SDL 2.32.10 (licence zlib), lié statiquement — voir LICENCES-TIERS.txt
+- ViGEmBus 1.22.0 (BSD-3-Clause, Nefarius Software Solutions) — installateur officiel
+- HidHide 1.5.230 (MIT, Nefarius Software Solutions) — installateur officiel
+- vigem-client (crate Rust, MIT)
+- Disposition des rapports HID de la SN30 Pro : d'après Volanaro,
+  https://github.com/Volanaro/SN30pro-Xcloud_Windows

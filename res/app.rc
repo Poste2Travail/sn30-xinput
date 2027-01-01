@@ -1,0 +1,26 @@
+#include <winver.h>
+1 ICON "app.ico"
+1 24 "app.manifest"
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,1,0,0
+PRODUCTVERSION 1,1,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040C04B0"
+    BEGIN
+      VALUE "CompanyName", "Poste2Travail"
+      VALUE "FileDescription", "SN30 XInput - pont manette vers Xbox 360 virtuelle"
+      VALUE "FileVersion", "1.1.0"
+      VALUE "ProductName", "SN30 XInput"
+      VALUE "ProductVersion", "1.1.0"
+      VALUE "OriginalFilename", "sn30-xinput.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x040C, 1200
+  END
+END
